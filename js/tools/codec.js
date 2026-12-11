@@ -106,7 +106,7 @@
     scripts: ['vendor/crypto-js.min.js'],
     render: function (el, ctx) {
       el.innerHTML = '<div class="inline" style="margin-bottom:14px"><div class="seg" id="mode"><button data-v="text" class="on">文本</button><button data-v="file">文件</button></div>' +
-        '<label class="check"><input type="checkbox" id="upper" data-persist>大写</label><label class="check"><input type="checkbox" id="hmac" data-persist>HMAC</label><input type="text" id="key" placeholder="HMAC 密钥" class="w160 hidden" data-persist></div>' +
+        '<label class="check"><input type="checkbox" id="upper" data-persist>大写</label><label class="check"><input type="checkbox" id="hmac" data-persist>HMAC</label><input type="text" id="key" placeholder="HMAC 密钥" class="w160 hidden" autocomplete="off"></div>' +
         '<div class="pane" id="textBox"><div class="pane-body flush"><textarea id="in" data-persist style="min-height:150px" placeholder="输入要计算哈希的文本">千机匣</textarea></div></div>' +
         '<div id="fileBox" class="hidden"><div class="drop" id="drop"><b>选择或拖入文件</b>，计算文件哈希（本地计算）</div><input type="file" id="file" hidden><p class="msg" id="finfo" style="margin:8px 0 16px"></p></div>' +
         '<div class="pane"><div class="pane-head"><h3>结果</h3><input type="text" id="cmp" placeholder="粘贴哈希值进行比对" style="max-width:320px"></div><div class="pane-body"><table class="kv" id="res"></table></div></div>';
@@ -152,7 +152,7 @@
     scripts: ['vendor/crypto-js.min.js'],
     render: function (el, ctx) {
       var sample = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IuWNg-acuuWMoyIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjo0MTAyNDQ0ODAwfQ.etTdkZd5zE336YBCIin61jAeI9-CfvtND-gOX111GeY';
-      el.innerHTML = '<div class="pane"><div class="pane-head"><h3>JWT 令牌</h3><span id="state"></span></div><div class="pane-body flush"><textarea id="in" data-persist style="min-height:110px"></textarea></div></div>' +
+      el.innerHTML = '<div class="pane"><div class="pane-head"><h3>JWT 令牌</h3><span id="state"></span></div><div class="pane-body flush"><textarea id="in" autocomplete="off" style="min-height:110px"></textarea></div></div>' +
         '<div class="grid2"><div class="pane"><div class="pane-head"><h3>Header</h3><button class="btn sm" data-copy="#hd">复制</button></div><div class="pane-body"><div class="out" id="hd"></div></div></div>' +
         '<div class="pane"><div class="pane-head"><h3>Payload</h3><button class="btn sm" data-copy="#pl">复制</button><button class="btn sm" data-send="#pl">发送到 ▾</button></div><div class="pane-body"><div class="out" id="pl"></div></div></div></div>' +
         '<div class="grid2"><div class="pane"><div class="pane-head"><h3>时间声明</h3></div><div class="pane-body"><table class="kv" id="times"></table></div></div>' +

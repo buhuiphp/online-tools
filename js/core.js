@@ -10,6 +10,10 @@
     del: function (k) { try { localStorage.removeItem('tb:' + k); } catch (e) { /* ignore */ } }
   };
 
+  // Remove legacy sensitive inputs before any tool can restore saved state.
+  store.del('state:hash:key');
+  store.del('state:jwt:in');
+
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function esc(s) {

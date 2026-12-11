@@ -5,7 +5,7 @@
   var wordSize = 0x100000000;
 
   function decodeSecret(text) {
-    var match = /^([A-Za-z2-7]+)(=*)$/.exec(text.replace(/\s/g, ''));
+    var match = /^([A-Za-z2-7]+)(=*)$/.exec(text.replace(/[\s-]/g, ''));
     if (!match) throw new Error('请输入有效的 Base32 密钥');
 
     var symbols = match[1].toUpperCase();
@@ -33,7 +33,7 @@
     if (/^otpauth:/i.test(secret)) {
       var url;
       try { url = new URL(secret); } catch (e) { /* handled below */ }
-      if (!url || url.protocol !== 'otpauth:' || url.hostname !== 'totp') {
+      if (!url || url.protocol !== 'otpauth:' || url.hostname.toLowerCase() !== 'totp') {
         throw new Error('请输入 otpauth://totp/ 开头的设置链接');
       }
       secret = url.searchParams.get('secret') || '';
